@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b09">
+<title>KICK - Football mondial</title>
+
+<style>
+:root{
+--green:#b6ff00;
+--bg:#080b09;
+--card:#121813;
+--border:#253026;
+--muted:#929b92;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:white;
+}
+header{
+position:sticky;top:0;z-index:10;
+background:#080b09;
+border-bottom:1px solid var(--border);
+padding:15px 6%;
+display:flex;align-items:center;
+justify-content:space-between;
+gap:15px;
+}
+.logo{font-size:29px;font-weight:900;letter-spacing:2px}
+.logo span{color:var(--green)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:13px}
+nav a:hover{color:var(--green)}
+.live{color:var(--green);font-size:12px;font-weight:bold}
+.hero{
+min-height:340px;
+padding:65px 7%;
+display:flex;align-items:center;
+background:
+linear-gradient(90deg,#080b09 10%,rgba(8,11,9,.6)),
+url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=1400')
+center/cover;
+}
+.hero h1{font-size:clamp(38px,7vw,70px);line-height:1.1}
+.hero h1 span{color:var(--green)}
+.hero p{color:#c5c5c5;margin-top:16px;letter-spacing:2px;font-size:12px}
+.container{max-width:1150px;margin:auto;padding:35px 5%}
+.section{margin-bottom:48px;scroll-margin-top:90px}
+.heading{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:20px;gap:10px;
+}
+.heading h2{font-size:22px}
+.heading span{font-size:11px;color:var(--green)}
+.tabs{display:flex;gap:9px;overflow-x:auto;padding-bottom:12px}
+.tab{
+padding:11px 18px;border:1px solid var(--border);
+background:#121813;color:white;
+border-radius:7px;cursor:pointer;white-space:nowrap;
+}
+.tab.active{background:var(--green);color:#080b09;font-weight:bold}
+.matches,.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:14px;
+}
+.match,.panel{
+background:var(--card);
+border:1px solid var(--border);
+border-radius:12px;padding:19px;
+}
+.league{font-size:11px;color:var(--muted);margin-bottom:18px}
+.teams{
+display:flex;align-items:center;
+justify-content:space-between;gap:8px;
+text-align:center;font-size:13px;font-weight:bold;
+}
+.score{font-size:22px;color:var(--green)}
+.status{margin-top:17px;font-size:10px;color:var(--green)}
+.panel h3{margin-bottom:14px}
+.panel p{
+padding:12px 0;border-bottom:1px solid var(--border);
+color:#c6cec6;font-size:13px;
+}
+.panel p:last-child{border:0}
+.news{
+background:var(--card);
+padding:18px;border-radius:12px;
+border:1px solid var(--border);
+}
+.news small{color:var(--green)}
+.news h3{font-size:16px;margin:12px 0}
+.news p{font-size:13px;color:var(--muted)}
+footer{
+padding:35px 15px;text-align:center;
+border-top:1px solid var(--border);
+color:var(--muted);font-size:12px;
+}
+footer strong{color:var(--green);font-size:20px}
+@media(max-width:600px){
+header{padding:13px 4%;flex-wrap:wrap}
+nav{order:3;width:100%;justify-content:space-between}
+.hero{min-height:270px;padding:40px 6%}
+.container{padding:28px 4%}
+.heading h2{font-size:19px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">K<span>I</span>CK</div>
+<nav>
+<a href="#matchs">Matchs</a>
+<a href="#classements">Classements</a>
+<a href="#actualites">Actualités</a>
+<a href="#joueurs">Joueurs</a>
+</nav>
+<div class="live">● FOOTBALL</div>
+</header>
+
+<section class="hero">
+<div>
+<h1>EVERY MATCH.<br><span>EVERY MOMENT.</span></h1>
+<p>LE FOOTBALL MONDIAL, AU MÊME ENDROIT.</p>
+</div>
+</section>
+
+<main class="container">
+
+<section class="section" id="matchs">
+<div class="heading">
+<h2>⚽ Matchs</h2>
+<span>FOOTBALL MONDIAL</span>
+</div>
+
+<div class="tabs">
+<button class="tab active" data-filter="Tous">Tous</button>
+<button class="tab" data-filter="Europe">Europe</button>
+<button class="tab" data-filter="Afrique">Afrique</button>
+<button class="tab" data-filter="International">International</button>
+</div>
+
+<div class="matches">
+
+<div class="match" data-region="Europe">
+<div class="league">LA LIGA · ESPAGNE</div>
+<div class="teams"><span>Barcelona</span><span class="score">VS</span><span>Real Madrid</span></div>
+<div class="status">MATCH À SUIVRE</div>
+</div>
+
+<div class="match" data-region="Europe">
+<div class="league">PREMIER LEAGUE · ANGLETERRE</div>
+<div class="teams"><span>Man City</span><span class="score">VS</span><span>Arsenal</span></div>
+<div class="status">MATCH À SUIVRE</div>
+</div>
+
+<div class="match" data-region="Europe">
+<div class="league">LIGUE 1 · FRANCE</div>
+<div class="teams"><span>PSG</span><span class="score">VS</span><span>Monaco</span></div>
+<div class="status">MATCH À SUIVRE</div>
+</div>
+
+<div class="match" data-region="Afrique">
+<div class="league">RDC · LIGUE 1</div>
+<div class="teams"><span>TP Mazembe</span><span class="score">VS</span><span>AS Vita</span></div>
+<div class="status">MATCH À SUIVRE</div>
+</div>
+
+<div class="match" data-region="Afrique">
+<div class="league">MAROC · BOTOLA</div>
+<div class="teams"><span>Raja</span><span class="score">VS</span><span>Wydad</span></div>
+<div class="status">MATCH À SUIVRE</div>
+</div>
+
+<div class="match" data-region="Afrique">
+<div class="league">ÉGYPTE · PREMIER LEAGUE</div>
+<div class="teams"><span>Al Ahly</span><span class="score">VS</span><span>Zamalek</span></div>
+<div class="status">MATCH À SUIVRE</div>
+</div>
+
+<div class="match" data-region="International">
+<div class="league">INTERNATIONAL</div>
+<div class="teams"><span>France</span><span class="score">VS</span><span>Brésil</span></div>
+<div class="status">MATCH À SUIVRE</div>
+</div>
+
+<div class="match" data-region="International">
+<div class="league">INTERNATIONAL</div>
+<div class="teams"><span>RDC</span><span class="score">VS</span><span>Sénégal</span></div>
+<div class="status">MATCH À SUIVRE</div>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="classements">
+<div class="heading"><h2>🏆 Classements</h2><span>CHAMPIONNATS</span></div>
+<div class="cards">
+<div class="panel">
+<h3>🇪🇸 La Liga</h3>
+<p>Classement à consulter</p>
+<p>Espagne</p>
+</div>
+<div class="panel">
+<h3>🏴 Premier League</h3>
+<p>Classement à consulter</p>
+<p>Angleterre</p>
+</div>
+<div class="panel">
+<h3>🇫🇷 Ligue 1</h3>
+<p>Classement à consulter</p>
+<p>France</p>
+</div>
+<div class="panel">
+<h3>🌍 Ligue 1 RDC</h3>
+<p>Classement à consulter</p>
+<p>République démocratique du Congo</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="actualites">
+<div class="heading"><h2>📰 Actualités</h2><span>FOOTBALL NEWS</span></div>
+<div class="cards">
+<div class="news">
+<small>FOOTBALL MONDIAL</small>
+<h3>Bienvenue sur KICK</h3>
+<p>Retrouve les informations du football mondial sur une seule plateforme.</p>
+</div>
+<div class="news">
+<small>MERCATO</small>
+<h3>Transferts et mercato</h3>
+<p>Découvre les mouvements des clubs et les actualités des joueurs.</p>
+</div>
+<div class="news">
+<small>COMPÉTITIONS</small>
+<h3>Les grands championnats</h3>
+<p>Suis les compétitions européennes et africaines.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="joueurs">
+<div class="heading"><h2>📊 Joueurs</h2><span>STATISTIQUES</span></div>
+<div class="cards">
+<div class="panel">
+<h3>Lamine Yamal</h3>
+<p>Club : FC Barcelona</p>
+<p>Statistiques : à actualiser</p>
+</div>
+<div class="panel">
+<h3>Raphinha</h3>
+<p>Club : FC Barcelona</p>
+<p>Statistiques : à actualiser</p>
+</div>
+<div class="panel">
+<h3>Robert Lewandowski</h3>
+<p>Club : FC Barcelona</p>
+<p>Statistiques : à actualiser</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<strong>KICK</strong>
+<p>EVERY MATCH. EVERY MOMENT.</p>
+<p style="margin-top:12px">© 2026 KICK · FOOTBALL MONDIAL</p>
+</footer>
+
+<script>
+const tabs=document.querySelectorAll(".tab");
+const matches=document.querySelectorAll(".match");
+
+tabs.forEach(tab=>{
+tab.addEventListener("click",()=>{
+tabs.forEach(t=>t.classList.remove("active"));
+tab.classList.add("active");
+
+const filter=tab.dataset.filter;
+
+matches.forEach(match=>{
+match.style.display=
+filter==="Tous" || match.dataset.region===filter
+?"block":"none";
+});
+});
+});
+</script>
+
+</body>
+</html>
